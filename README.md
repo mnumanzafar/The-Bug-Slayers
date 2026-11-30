@@ -1,6 +1,6 @@
 # AI-Augmented SEO & GEO Audit Platform — Document Set v2.1
 
-**Team:** The Bug Slayers · **Lead:** Muhammad Noman Zafar · **Version:** 2.1 (October 2026)
+**Team:** The Bug Slayers · **Lead:** [Muhammad Noman Zafar](https://mnumanzafar.github.io/) ([GitHub](https://github.com/mnumanzafar) · [LinkedIn](https://www.linkedin.com/in/m-noman-zafar-321209260/)) · **Version:** 2.2 (November 2026)
 
 ## Reading Order & Document Map
 1. `project_overview.md` — Complete project summary and module map (Modules 0–24).

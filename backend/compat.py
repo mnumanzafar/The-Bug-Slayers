@@ -48,6 +48,7 @@ try:
         Response,
         status,
     )
+    from fastapi.middleware.cors import CORSMiddleware  # type: ignore[import-not-found]
     from fastapi.responses import (  # type: ignore[import-not-found]
         JSONResponse,
         PlainTextResponse,

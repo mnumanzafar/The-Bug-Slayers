@@ -5,8 +5,11 @@ and mounts the complete `/api` router (`architecture.md` §5.2 & §9.5).
 """
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
 from backend.api.router import api_router
-from backend.compat import CORSMiddleware, FastAPI
+from backend.compat import CORSMiddleware, FastAPI, HAS_NATIVE_FASTAPI
 from backend.middleware import (
     RateLimiterMiddleware,
     register_error_handlers,
@@ -26,9 +29,15 @@ def create_app(max_requests_per_window: int = 240, window_seconds: int = 60) -> 
         ),
     )
 
+    cors_env = os.getenv(
+        "CORS_ALLOW_ORIGINS",
+        "http://localhost:8501,http://127.0.0.1:8501,http://localhost:5173,http://127.0.0.1:5173",
+    )
+    allow_origins = [o.strip() for o in cors_env.split(",") if o.strip()]
+
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=["http://localhost:8501", "http://127.0.0.1:8501"],
+        allow_origins=allow_origins,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
@@ -43,6 +52,24 @@ def create_app(max_requests_per_window: int = 240, window_seconds: int = 60) -> 
     register_request_logger(application)
 
     application.include_router(api_router)
+
+    # In production Docker/VPS deployments, serve built React SPA (`frontend/dist`) if present
+    dist_dir = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+    if HAS_NATIVE_FASTAPI and dist_dir.is_dir():
+        from fastapi.responses import FileResponse  # type: ignore[import-not-found]
+        from fastapi.staticfiles import StaticFiles  # type: ignore[import-not-found]
+
+        assets_dir = dist_dir / "assets"
+        if assets_dir.is_dir():
+            application.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+
+        @application.get("/{full_path:path}", include_in_schema=False)
+        async def serve_spa(full_path: str):  # type: ignore[no-untyped-def]
+            candidate = dist_dir / full_path
+            if full_path and candidate.is_file():
+                return FileResponse(str(candidate))
+            return FileResponse(str(dist_dir / "index.html"))
+
     return application
 
 

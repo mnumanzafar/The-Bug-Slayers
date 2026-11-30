@@ -5,7 +5,7 @@
  */
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { apiClient, validateAuditUrlClient } from "../api/client.js";
+import { API_BASE, apiClient, validateAuditUrlClient } from "../api/client.js";
 import { getFullMockAuditBundle, MOCK_JOB_ID } from "../mock/mockDataStore.js";
 
 const AuditContext = createContext(null);
@@ -99,23 +99,27 @@ export function AuditProvider({ children }) {
         throw new Error(urlCheck.reason);
       }
 
-      // Attempt live HTTP DOM inspection via Vite middleware (`/__live_inspect`) if not already supplied
+      // Attempt live HTTP DOM inspection via Vite dev middleware (`/__live_inspect`) or production FastAPI (`/api/live-inspect`)
       let liveDom = formPayload.liveDom || null;
       if (!liveDom && typeof fetch !== "undefined") {
-        try {
-          const qs = new URLSearchParams({
-            url: urlCheck.normalizedUrl,
-            topic: formPayload.topic || "AI SEO & GEO Optimization",
-          });
-          const domRes = await fetch(`/__live_inspect?${qs.toString()}`);
-          if (domRes.ok) {
-            const parsedDom = await domRes.json();
-            if (parsedDom && parsedDom.ok) {
-              liveDom = parsedDom;
+        const qs = new URLSearchParams({
+          url: urlCheck.normalizedUrl,
+          topic: formPayload.topic || "AI SEO & GEO Optimization",
+        });
+        for (const endpoint of [`/__live_inspect?${qs.toString()}`, `${API_BASE}/live-inspect?${qs.toString()}`]) {
+          try {
+            const domRes = await fetch(endpoint);
+            const contentType = domRes.headers.get("content-type") || "";
+            if (domRes.ok && contentType.includes("application/json")) {
+              const parsedDom = await domRes.json();
+              if (parsedDom && parsedDom.ok) {
+                liveDom = parsedDom;
+                break;
+              }
             }
+          } catch {
+            // Try next endpoint or fall back to structural analyzer
           }
-        } catch {
-          // Graceful fallback to active URL & topic structural analyzer
         }
       }
 

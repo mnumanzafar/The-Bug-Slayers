@@ -24,7 +24,9 @@ import {
   MOCK_VALIDATION_BENCHMARKS,
 } from "../mock/mockDataStore.js";
 
-const API_BASE = "/api";
+export const API_BASE =
+  (typeof import.meta !== "undefined" && import.meta.env && import.meta.env.VITE_API_BASE_URL) ||
+  "/api";
 
 /**
  * Client-side URL format & SSRF pre-validation (`F-07`)

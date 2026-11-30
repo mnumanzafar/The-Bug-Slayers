@@ -1,0 +1,77 @@
+/* ==========================================================================
+   MonitoringAndGSC — Page 19: Monitoring, Drift Alerts, GSC & Integrations
+   ========================================================================== */
+
+.bannerSpacing {
+  margin-bottom: var(--space-4);
+}
+
+.tabsSpacing {
+  margin-bottom: var(--space-5);
+}
+
+.panelHeading {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.panelHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.panelHeaderRow .panelHeading {
+  margin-bottom: 0;
+}
+
+.dateMeta {
+  font-size: var(--text-xs);
+  color: var(--color-text-3);
+}
+
+.deltaNeg {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: var(--weight-semibold);
+  color: var(--color-danger-text);
+}
+
+.twoColGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-4);
+}
+
+.subCardTitle {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.subCardDesc {
+  font-size: var(--text-xs);
+  color: var(--color-text-2);
+  margin-bottom: var(--space-3);
+}
+
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chartSpacing {
+  margin-bottom: var(--space-4);
+}
+
+.chartContainer {
+  width: 100%;
+  height: 240px;
+}
+

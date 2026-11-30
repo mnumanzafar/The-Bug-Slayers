@@ -1,0 +1,29 @@
+/* ==========================================================================
+   ContentAudit — Page 5: Content Coverage & Semantic Gap Audit
+   ========================================================================== */
+
+.topGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.sectionSpacing {
+  margin-bottom: var(--space-5);
+}
+
+.statBreakdown {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-2);
+  margin-top: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.goodCount { color: var(--color-success-text); font-weight: var(--weight-semibold); }
+.fairCount { color: var(--color-warning-text); font-weight: var(--weight-semibold); }
+.poorCount { color: var(--color-danger-text);  font-weight: var(--weight-semibold); }
+

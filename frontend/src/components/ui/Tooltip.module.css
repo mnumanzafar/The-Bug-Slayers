@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Tooltip — CSS-only tooltip via pseudo-elements
+   ========================================================================== */
+
+.root {
+  position: relative;
+  display: inline-flex;
+}
+
+.root::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 100;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  background-color: var(--color-text);
+  color: var(--color-canvas);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-normal);
+  line-height: var(--leading-xs);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-default);
+}
+
+.root:hover::after,
+.root:focus-within::after {
+  opacity: 1;
+}
+
+/* ── Positions ──────────────────────────────────── */
+
+.top::after {
+  bottom: calc(100% + 6px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+.bottom::after {
+  top: calc(100% + 6px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+.start::after {
+  inset-inline-end: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.end::after {
+  inset-inline-start: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+

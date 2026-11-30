@@ -1,0 +1,186 @@
+/* ==========================================================================
+   The Bug Slayers (v2.1) — Global Design System & Dark Navy Research Theme
+   Canonical Palette from complete_mock_design.md §Design System
+   ========================================================================== */
+
+:root {
+  /* Primary Palette */
+  --bg-navy: #0A192F;
+  --surface-card: #112240;
+  --surface-elevated: #1D3461;
+  --accent-teal: #64FFDA;
+  --accent-secondary: #7B89F4;
+  --text-primary: #CCD6F6;
+  --text-secondary: #8892B0;
+
+  /* Semantic Colors */
+  --color-success: #00C896;
+  --color-warning: #FFB020;
+  --color-error: #FF6B6B;
+  --color-gold: #FFD700;
+  --color-info: #4A9FFF;
+
+  /* Borders & Shadows */
+  --border-subtle: rgba(100, 255, 218, 0.1);
+  --border-hover: rgba(100, 255, 218, 0.3);
+  --border-elevated: rgba(123, 137, 244, 0.25);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 18px rgba(100, 255, 218, 0.25);
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Inter", Tahoma, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+
+  --h1-size: 28px;
+  --h2-size: 22px;
+  --body-size: 16px;
+  --label-size: 12px;
+  --score-hero-size: 48px;
+
+  /* Layout Dimensions */
+  --sidebar-width: 280px;
+  --header-height: 68px;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-navy);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* RTL Support for Arabic-Script Urdu (V-45) */
+html[dir="rtl"],
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-urdu);
+}
+
+[dir="rtl"] .ltr-mono,
+[dir="rtl"] code,
+[dir="rtl"] pre {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: embed;
+  font-family: var(--font-mono);
+}
+
+h1 {
+  font-size: var(--h1-size);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 12px 0;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: var(--h2-size);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 10px 0;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+p {
+  color: var(--text-secondary);
+  margin: 0 0 12px 0;
+}
+
+a {
+  color: var(--accent-teal);
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+a:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+/* App Shell Layout */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-navy);
+}
+
+.app-main-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-page-container {
+  flex: 1;
+  padding: 24px 32px;
+  max-width: 1480px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Responsive Grid Helpers */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-elevated);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-secondary);
+}
+

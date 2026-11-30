@@ -1,0 +1,81 @@
+/* ==========================================================================
+   SiteHealthAndCrawlerView — Page 13: Site Health & AI Crawler View
+   ========================================================================== */
+
+.bannerSpacing {
+  margin-bottom: var(--space-4);
+}
+
+.scoresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.tabsSpacing {
+  margin-bottom: var(--space-5);
+}
+
+.panelHeading {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.panelHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.panelHeaderRow .panelHeading {
+  margin-bottom: 0;
+}
+
+.subScoreGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.subScoreItem {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  padding: var(--space-3);
+}
+
+.affectedText {
+  font-size: var(--text-xs);
+  color: var(--color-warning-text);
+  margin-top: 2px;
+}
+
+.proseText {
+  font-size: var(--text-sm);
+  color: var(--color-text-2);
+  margin-bottom: var(--space-3);
+  line-height: var(--leading-base);
+}
+
+.bulletList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.mutedEm {
+  color: var(--color-text-3);
+  font-style: italic;
+}
+

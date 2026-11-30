@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Banner — Alert/notification bar
+   Variants: info | warning | danger | success
+   ========================================================================== */
+
+.root {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.bannerTitle {
+  font-weight: var(--weight-medium);
+  margin-bottom: 2px;
+}
+
+.dismissBtn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity var(--duration-fast) var(--ease-default);
+}
+
+.dismissBtn:hover {
+  opacity: 1;
+}
+
+/* ── Variants ───────────────────────────────────── */
+
+.info {
+  background-color: var(--color-info-soft);
+  color: var(--color-info-text);
+}
+
+.info .dismissBtn { color: var(--color-info-text); }
+
+.warning {
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning-text);
+}
+
+.warning .dismissBtn { color: var(--color-warning-text); }
+
+.danger {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+
+.danger .dismissBtn { color: var(--color-danger-text); }
+
+.success {
+  background-color: var(--color-success-soft);
+  color: var(--color-success-text);
+}
+
+.success .dismissBtn { color: var(--color-success-text); }
+

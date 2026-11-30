@@ -1,0 +1,129 @@
+/* ==========================================================================
+   OptimizationLab — Page 17: Playground, GEO Tactic Lab, Fix Pack & Diff
+   ========================================================================== */
+
+.bannerSpacing {
+  margin-bottom: var(--space-4);
+}
+
+.tabsSpacing {
+  margin-bottom: var(--space-5);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.panelHeading {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.scoresGrid3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.scoresGrid4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.twoColGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+.editorLabel {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: var(--text-xs);
+  line-height: var(--leading-sm);
+  resize: vertical;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--color-brand-soft);
+}
+
+.subHeading {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-3) 0;
+}
+
+.tableSpacing {
+  margin-bottom: var(--space-3);
+}
+
+.hintList {
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+  font-size: var(--text-xs);
+  color: var(--color-text-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.proseNote {
+  font-size: var(--text-xs);
+  color: var(--color-text-2);
+  margin-bottom: var(--space-4);
+}
+
+.proseBody {
+  font-size: var(--text-sm);
+  color: var(--color-text-2);
+  line-height: var(--leading-base);
+}
+
+.liftPos {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: var(--weight-semibold);
+  color: var(--color-success-text);
+}
+
+.liftNeg {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: var(--weight-semibold);
+  color: var(--color-danger-text);
+}
+
+.previewPre {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  white-space: pre-wrap;
+  color: var(--color-text-2);
+}
+

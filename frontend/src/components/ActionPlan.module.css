@@ -1,0 +1,123 @@
+/* ==========================================================================
+   ActionPlan — Prioritized recommendations & 30-60-90 day roadmap
+   ========================================================================== */
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.formula {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: var(--text-xs);
+  color: var(--color-text-3);
+  margin-top: 2px;
+}
+
+.tabsSpacing {
+  margin-bottom: var(--space-4);
+}
+
+.recList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.recCard {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-inline-start-width: 4px;
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+}
+
+.recHigh   { border-inline-start-color: var(--color-danger); }
+.recMedium { border-inline-start-color: var(--color-warning); }
+.recLow    { border-inline-start-color: var(--color-info); }
+
+.recHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-2);
+}
+
+.recHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.recTitle {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.recDesc {
+  font-size: var(--text-sm);
+  color: var(--color-text-2);
+  margin-bottom: var(--space-2);
+}
+
+.recMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  font-size: var(--text-xs);
+  color: var(--color-text-3);
+}
+
+/* ── 30-60-90 Roadmap Grid ──────────────────────── */
+
+.roadmapGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.roadmapCol {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-top-width: 3px;
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+}
+
+.colBrand   { border-top-color: var(--color-brand); }
+.colInfo    { border-top-color: var(--color-info); }
+.colSuccess { border-top-color: var(--color-success); }
+
+.colTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+}
+
+.colList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-inline-start: var(--space-4);
+  list-style: disc;
+  font-size: var(--text-sm);
+  color: var(--color-text-2);
+}
+

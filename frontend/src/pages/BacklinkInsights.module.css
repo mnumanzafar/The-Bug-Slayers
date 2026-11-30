@@ -1,0 +1,57 @@
+/* ==========================================================================
+   BacklinkInsights — Page 9: Backlinks & Link Building Opportunities
+   ========================================================================== */
+
+.topGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.sectionSpacing {
+  margin-bottom: var(--space-5);
+}
+
+.twoColGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: var(--space-4);
+}
+
+.sectionHeading {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.distList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.distItem {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  padding: var(--space-3);
+}
+
+.domainLink {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: var(--weight-semibold);
+  color: var(--color-brand);
+}
+
+.deadUrl {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--color-danger-text);
+}
+
+.replacementCode {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--color-success-text);
+}
+

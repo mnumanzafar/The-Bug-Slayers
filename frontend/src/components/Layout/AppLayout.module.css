@@ -1,0 +1,31 @@
+/* ==========================================================================
+   AppLayout — Main app shell grid
+   ========================================================================== */
+
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--color-canvas);
+}
+
+.mainColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-inline-start: var(--sidebar-width);
+  transition: margin-inline-start var(--duration-normal) var(--ease-default);
+}
+
+.mainColumn.collapsed {
+  margin-inline-start: var(--sidebar-collapsed);
+}
+
+.pageContainer {
+  flex: 1;
+  padding: var(--page-padding);
+  max-width: var(--content-max-width);
+  width: 100%;
+  margin: 0 auto;
+}
+

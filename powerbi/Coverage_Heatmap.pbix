@@ -1,0 +1,25 @@
+{
+  "report_name": "Coverage_Heatmap",
+  "version": "2.1.0",
+  "theme": {
+    "background": "#0A192F",
+    "surface": "#112240",
+    "accent": "#64FFDA"
+  },
+  "data_connector": "powerbi/data_connectors/fastapi_connector.py",
+  "tables": [
+    "coverage_matrix",
+    "content_gaps"
+  ],
+  "dax_measures": {
+    "CoverageScore": "AVERAGE(audit_overview[content_coverage_score])",
+    "GoldOpportunitiesCount": "CALCULATE(COUNTROWS(content_gaps), content_gaps[gap_type] = \"gold\")",
+    "AvgTargetSimilarity": "AVERAGE(coverage_matrix[similarity_score])"
+  },
+  "visuals": [
+    "Sub-Question x Page Domain Coverage Matrix Heatmap",
+    "Gap Taxonomy Breakdown (Type A Missing, Type B Weak, Type C Unstructured, Type D Competitive, Gold Opportunity)",
+    "JEV Pillar 4 Grounded Evidence & Faithfulness Table"
+  ]
+}
+

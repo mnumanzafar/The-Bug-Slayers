@@ -1,0 +1,26 @@
+{
+  "report_name": "Competitive_Comparison",
+  "version": "2.1.0",
+  "theme": {
+    "background": "#0A192F",
+    "surface": "#112240",
+    "accent": "#64FFDA"
+  },
+  "data_connector": "powerbi/data_connectors/fastapi_connector.py",
+  "tables": [
+    "competitor_candidates",
+    "ai_visibility_som",
+    "monitoring_series"
+  ],
+  "dax_measures": {
+    "TargetShareOfModel": "CALCULATE(AVERAGE(ai_visibility_som[share_of_model]), ai_visibility_som[is_target] = TRUE())",
+    "CitationShare": "CALCULATE(AVERAGE(ai_visibility_som[citation_share]), ai_visibility_som[is_target] = TRUE())",
+    "TopCompetitorCompScore": "MAX(competitor_candidates[comp_score])"
+  },
+  "visuals": [
+    "Share of Model (SoM) with 95% Wilson Score Confidence Intervals",
+    "Discovered Competitors CompScore & SERP/LLM Co-Citation Matrix",
+    "Weekly Unified Score v2 & EWMA + PELT Drift Time-Series Trend"
+  ]
+}
+

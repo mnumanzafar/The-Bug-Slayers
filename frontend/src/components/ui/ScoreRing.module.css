@@ -1,0 +1,104 @@
+/* ==========================================================================
+   ScoreRing — SVG ring gauge with score bands
+   Sizes: sm (56px) | md (88px) | lg (120px)
+   ========================================================================== */
+
+.root {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ringWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* ── Sizes ──────────────────────────────────────── */
+
+.sm .ringWrap { width: 56px; height: 56px; }
+.md .ringWrap { width: 88px; height: 88px; }
+.lg .ringWrap { width: 120px; height: 120px; }
+
+.ring {
+  width: 100%;
+  height: 100%;
+}
+
+.trackCircle {
+  fill: transparent;
+  stroke: var(--color-surface-subtle);
+  stroke-width: 8;
+}
+
+.fillCircle {
+  fill: transparent;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--duration-slow) var(--ease-default);
+}
+
+.good  .fillCircle { stroke: var(--color-score-good); }
+.fair  .fillCircle { stroke: var(--color-score-fair); }
+.poor  .fillCircle { stroke: var(--color-score-poor); }
+
+/* ── Center Label ───────────────────────────────── */
+
+.centerLabel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scoreValue {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.sm .scoreValue { font-size: var(--text-sm); }
+.md .scoreValue { font-size: var(--text-xl); }
+.lg .scoreValue { font-size: var(--text-2xl); }
+
+/* ── Band Pill ──────────────────────────────────── */
+
+.bandPill {
+  font-size: 9px;
+  font-weight: var(--weight-semibold);
+  padding: 1px var(--space-1);
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.good .bandPill  { background-color: var(--color-score-good-soft); color: var(--color-success-text); }
+.fair .bandPill  { background-color: var(--color-score-fair-soft); color: var(--color-warning-text); }
+.poor .bandPill  { background-color: var(--color-score-poor-soft); color: var(--color-danger-text); }
+
+/* ── Info panel ─────────────────────────────────── */
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.infoLabel {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.conformal {
+  font-size: var(--text-xs);
+  color: var(--color-info-text);
+  font-weight: var(--weight-medium);
+}
+

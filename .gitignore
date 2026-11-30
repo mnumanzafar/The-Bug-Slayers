@@ -1,0 +1,32 @@
+# Python / Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Databases & Runtime Artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Installers / Archives / OS files
+*.exe
+*.zip
+.DS_Store
+Thumbs.db

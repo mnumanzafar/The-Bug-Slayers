@@ -1,0 +1,45 @@
+/* ==========================================================================
+   ValidationAndBenchmarks — Page 21: Scientific Validation & Benchmarks
+   ========================================================================== */
+
+.scoresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.twoColGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.sectionHeading {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.sectionHeader .sectionHeading {
+  margin-bottom: 0;
+}
+
+.limitations {
+  font-size: var(--text-xs);
+  color: var(--color-text-3);
+  margin-top: var(--space-3);
+  line-height: var(--leading-xs);
+}
+

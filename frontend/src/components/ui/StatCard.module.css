@@ -1,0 +1,88 @@
+/* ==========================================================================
+   StatCard — Metric card with big number + trend
+   ========================================================================== */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control);
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+.valueRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.value {
+  font-size: var(--text-metric);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  line-height: var(--leading-metric);
+  font-variant-numeric: tabular-nums;
+}
+
+.suffix {
+  font-size: var(--text-sm);
+  color: var(--color-text-3);
+  font-weight: var(--weight-medium);
+}
+
+/* ── Trend ──────────────────────────────────────── */
+
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-pill);
+}
+
+.trendUp {
+  color: var(--color-success-text);
+  background-color: var(--color-success-soft);
+}
+
+.trendDown {
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-soft);
+}
+
+.trendFlat {
+  color: var(--color-text-3);
+  background-color: var(--color-surface-subtle);
+}
+

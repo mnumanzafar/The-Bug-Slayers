@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Base Styles — The Bug Slayers UI Redesign
+   Reset, typography, focus, motion, skip-link, scrollbar
+   
+   Loaded AFTER tokens.css, BEFORE legacy global.css / components.css
+   ========================================================================== */
+
+/* ── Reset ───────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Root & Body ─────────────────────────────────────────────────────── */
+
+html {
+  font-family: 'IBM Plex Sans', Inter, system-ui, -apple-system, sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.571; /* 22 / 14 */
+  color: var(--color-text);
+  background-color: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* ── RTL / Urdu ──────────────────────────────────────────────────────── */
+
+[dir="rtl"] {
+  font-family: 'Noto Nastaliq Urdu', 'IBM Plex Sans', Inter, system-ui, sans-serif;
+  font-size: calc(var(--text-base) + 1px);
+  line-height: 2.0;
+}
+
+/* Keep numbers, URLs and code LTR inside RTL */
+[dir="rtl"] code,
+[dir="rtl"] .ltr-mono,
+[dir="rtl"] [data-ltr] {
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+/* ── Code / Mono ─────────────────────────────────────────────────────── */
+
+code,
+kbd,
+pre,
+samp,
+.mono {
+  font-family: 'IBM Plex Mono', 'Cascadia Code', 'Fira Code', monospace;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+/* ── Tabular Numbers ─────────────────────────────────────────────────── */
+
+table,
+.tabular-nums,
+[data-metric],
+.score-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Typography Utilities ────────────────────────────────────────────── */
+
+.text-xs      { font-size: var(--text-xs);     line-height: var(--leading-xs); }
+.text-sm      { font-size: var(--text-sm);     line-height: var(--leading-sm); }
+.text-base    { font-size: var(--text-base);   line-height: var(--leading-base); }
+.text-lg      { font-size: var(--text-lg);     line-height: var(--leading-lg); }
+.text-xl      { font-size: var(--text-xl);     line-height: var(--leading-xl); }
+.text-2xl     { font-size: var(--text-2xl);    line-height: var(--leading-2xl); }
+.text-metric  { font-size: var(--text-metric); line-height: var(--leading-metric); font-weight: var(--weight-semibold); }
+
+.text-strong   { font-weight: var(--weight-medium); }
+.text-semibold { font-weight: var(--weight-semibold); }
+
+.text-muted   { color: var(--color-text-2); }
+.text-subtle  { color: var(--color-text-3); }
+.text-disabled { color: var(--color-text-disabled); }
+
+.text-success { color: var(--color-success-text); }
+.text-warning { color: var(--color-warning-text); }
+.text-danger  { color: var(--color-danger-text); }
+.text-info    { color: var(--color-info-text); }
+.text-brand   { color: var(--color-brand); }
+
+/* ── Links ───────────────────────────────────────────────────────────── */
+
+a {
+  color: var(--color-brand);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-default);
+}
+
+a:hover {
+  color: var(--color-brand-hover);
+  text-decoration: underline;
+}
+
+/* ── Focus Ring ──────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* ── Reduced Motion ──────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Skip-to-Content ─────────────────────────────────────────────────── */
+
+.skip-to-content {
+  position: absolute;
+  inset-inline-start: -9999px;
+  top: var(--space-2);
+  z-index: 9999;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font-weight: var(--weight-medium);
+  border-radius: var(--radius-control);
+  text-decoration: none;
+}
+
+.skip-to-content:focus {
+  inset-inline-start: var(--space-4);
+}
+
+/* ── Scrollbar (subtle) ──────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-control);
+}
+
+/* ── Images ──────────────────────────────────────────────────────────── */
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Lists ───────────────────────────────────────────────────────────── */
+
+ul, ol {
+  list-style: none;
+}
+
+/* ── Tables ──────────────────────────────────────────────────────────── */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* ── Responsive Page Padding ─────────────────────────────────────────── */
+
+@media (min-width: 1280px) {
+  :root {
+    --page-padding: 32px;
+  }
+}
+

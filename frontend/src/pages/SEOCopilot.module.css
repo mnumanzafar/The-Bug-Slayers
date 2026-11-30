@@ -1,0 +1,89 @@
+/* ==========================================================================
+   SEOCopilot — Page 20: Grounded SEO & GEO Copilot
+   ========================================================================== */
+
+.quickRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.drawerSpacing {
+  margin-bottom: var(--space-4);
+}
+
+.chatCardSpacing {
+  margin-bottom: var(--space-4);
+}
+
+.chatLog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.msgBubble {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  border-inline-start-width: 4px;
+}
+
+.msgUser {
+  background-color: var(--color-brand-soft);
+  border-inline-start-color: var(--color-brand);
+}
+
+.msgRefused {
+  background-color: var(--color-danger-soft);
+  border-inline-start-color: var(--color-danger);
+}
+
+.msgAssistant {
+  background-color: var(--color-surface-subtle);
+  border-inline-start-color: var(--color-success);
+}
+
+.msgHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-text-3);
+}
+
+.msgAuthor {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.msgContent {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  line-height: var(--leading-base);
+}
+
+.citationsRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: var(--space-2);
+}
+
+.chatForm {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.chatInputWrap {
+  flex: 1;
+}
+

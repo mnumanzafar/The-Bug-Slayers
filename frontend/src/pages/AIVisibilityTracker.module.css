@@ -1,0 +1,87 @@
+/* ==========================================================================
+   AIVisibilityTracker — Page 14: Multi-Engine AI Visibility & SoM Tracker
+   ========================================================================== */
+
+.bannerSpacing {
+  margin-bottom: var(--space-4);
+}
+
+.scoresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.sectionSpacing {
+  margin-bottom: var(--space-5);
+}
+
+.twoColGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.sectionHeading {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.cardHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.cardHeaderRow .sectionHeading {
+  margin-bottom: 0;
+}
+
+.promptLine {
+  font-size: var(--text-sm);
+  color: var(--color-text-2);
+  margin-bottom: var(--space-3);
+}
+
+.answerBlockquote {
+  margin: 0 0 var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface-subtle);
+  border-inline-start: 3px solid var(--color-brand);
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  line-height: var(--leading-base);
+}
+
+.citationsBlock {
+  font-size: var(--text-xs);
+  color: var(--color-text-2);
+}
+
+.citationList {
+  margin: var(--space-2) 0 0 var(--space-4);
+  padding: 0;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.brandCell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chartContainer {
+  width: 100%;
+  height: 240px;
+}
+

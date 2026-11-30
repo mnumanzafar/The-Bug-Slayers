@@ -1,0 +1,22 @@
+/* ==========================================================================
+   RAGEvidence — Page 6: Evidence Explorer & Sub-Span Proof
+   ========================================================================== */
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.filterCardSpacing {
+  margin-bottom: var(--space-5);
+}
+
+.countLabel {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-brand);
+}
+

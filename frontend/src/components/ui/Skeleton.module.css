@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Skeleton — CSS-only loading shimmer
+   ========================================================================== */
+
+.root {
+  display: block;
+  border-radius: var(--radius-control);
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-subtle) 25%,
+    var(--color-surface-sunken) 50%,
+    var(--color-surface-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    animation: none;
+    background: var(--color-surface-subtle);
+  }
+}
+
+/* ── Variants ───────────────────────────────────── */
+
+.text {
+  height: 14px;
+  margin-bottom: var(--space-2);
+}
+
+.text:last-child {
+  width: 60%;
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+.rect {
+  border-radius: var(--radius-card);
+}
+
+.card {
+  border-radius: var(--radius-card);
+  height: 120px;
+}
+

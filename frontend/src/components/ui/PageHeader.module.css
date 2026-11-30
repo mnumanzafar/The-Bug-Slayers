@@ -1,0 +1,81 @@
+/* ==========================================================================
+   PageHeader — Title + subtitle + evidence badge + actions row
+   ========================================================================== */
+
+.root {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  flex: 1;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  margin: 0;
+  line-height: var(--leading-2xl);
+}
+
+.description {
+  font-size: var(--text-sm);
+  color: var(--color-text-2);
+  line-height: var(--leading-sm);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+/* ── Breadcrumbs ────────────────────────────────── */
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-text-3);
+  margin-bottom: var(--space-2);
+}
+
+.breadcrumbItem {
+  color: var(--color-text-3);
+  text-decoration: none;
+}
+
+.breadcrumbItem:hover {
+  color: var(--color-brand);
+  text-decoration: underline;
+}
+
+.breadcrumbCurrent {
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+}
+
+.breadcrumbSep {
+  color: var(--color-text-disabled);
+  margin: 0 2px;
+}
+

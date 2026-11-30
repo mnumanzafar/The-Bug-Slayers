@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Methodology — Page 8: Methodology, Formulas & Spot-Check Guide
+   ========================================================================== */
+
+.sectionStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.cardTitle {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.formulaBox {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: var(--text-xs);
+  background-color: var(--color-surface-sunken);
+  color: var(--color-brand);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  margin-bottom: var(--space-3);
+  overflow-x: auto;
+}
+
+.cardDesc {
+  font-size: var(--text-sm);
+  color: var(--color-text-2);
+  margin: 0;
+  line-height: var(--leading-base);
+}
+
+.spotCheckWrap {
+  margin-bottom: var(--space-5);
+}
+
+.spotCheckDesc {
+  font-size: var(--text-xs);
+  color: var(--color-text-2);
+  margin-bottom: var(--space-4);
+}
+
+.togglePill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-default);
+}
+
+.togglePill:hover {
+  opacity: 0.85;
+}
+
+.cited {
+  background-color: var(--color-success-soft);
+  color: var(--color-success-text);
+}
+
+.notCited {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+
+.limitationsTitle {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-warning-text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-3);
+}
+
+.limitationsList {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+  font-size: var(--text-sm);
+  color: var(--color-text-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+

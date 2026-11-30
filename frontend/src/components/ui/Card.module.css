@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Card — Container surface
+   Variants: default | elevated | sunken
+   Padding: none | sm | md | lg
+   ========================================================================== */
+
+.root {
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: box-shadow var(--duration-fast) var(--ease-default);
+}
+
+/* ── Variants ───────────────────────────────────── */
+
+.default {
+  box-shadow: var(--shadow-sm);
+}
+
+.elevated {
+  box-shadow: var(--shadow-md);
+}
+
+.sunken {
+  background-color: var(--color-surface-sunken);
+  box-shadow: none;
+  border-color: var(--color-divider);
+}
+
+/* ── Padding ────────────────────────────────────── */
+
+.padNone { padding: 0; }
+.padSm   { padding: var(--space-3); }
+.padMd   { padding: var(--space-4); }
+.padLg   { padding: var(--space-6); }
+

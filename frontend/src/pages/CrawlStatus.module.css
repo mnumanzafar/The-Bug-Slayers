@@ -1,0 +1,23 @@
+/* ==========================================================================
+   CrawlStatus — Page 2: Audit Progress & Live Orchestrator Trace
+   ========================================================================== */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.statMeta {
+  font-size: var(--text-xs);
+  color: var(--color-text-3);
+  margin-top: var(--space-1);
+}
+
+.statMetaSuccess {
+  font-size: var(--text-xs);
+  color: var(--color-success-text);
+  margin-top: var(--space-1);
+}
+

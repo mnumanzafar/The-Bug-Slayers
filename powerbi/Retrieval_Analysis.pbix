@@ -1,0 +1,25 @@
+{
+  "report_name": "Retrieval_Analysis",
+  "version": "2.1.0",
+  "theme": {
+    "background": "#0A192F",
+    "surface": "#112240",
+    "accent": "#64FFDA"
+  },
+  "data_connector": "powerbi/data_connectors/fastapi_connector.py",
+  "tables": [
+    "retrieval_chunks",
+    "shap_importance"
+  ],
+  "dax_measures": {
+    "GEOScore": "AVERAGE(audit_overview[geo_retrieval_score])",
+    "PlainRetrievalFrequency": "AVERAGE(retrieval_chunks[retrieval_frequency])",
+    "MeanBLUFScore": "AVERAGE(retrieval_chunks[bluf_score])"
+  },
+  "visuals": [
+    "Rank-Weighted GEO Score vs. Plain Retrieval Frequency Comparison",
+    "Chunk-Level Stochastic RRF (k=60) Retrieval Frequency & Rank Consistency",
+    "Global SHAP TreeExplainer Feature Importance Waterfall (28 Features incl. JEV)"
+  ]
+}
+

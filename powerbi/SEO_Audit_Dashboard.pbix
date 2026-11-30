@@ -1,0 +1,28 @@
+{
+  "report_name": "SEO_Audit_Dashboard",
+  "version": "2.1.0",
+  "theme": {
+    "background": "#0A192F",
+    "surface": "#112240",
+    "accent": "#64FFDA"
+  },
+  "data_connector": "powerbi/data_connectors/fastapi_connector.py",
+  "tables": [
+    "audit_overview",
+    "technical_checks",
+    "recommendations_roadmap"
+  ],
+  "dax_measures": {
+    "UnifiedScoreV2": "AVERAGE(audit_overview[unified_score_v2])",
+    "ConformalLower90": "AVERAGE(audit_overview[conformal_lower])",
+    "ConformalUpper90": "AVERAGE(audit_overview[conformal_upper])",
+    "TechnicalPassRate": "DIVIDE(COUNTROWS(FILTER(technical_checks, technical_checks[passed] = TRUE())), COUNTROWS(technical_checks), 0)"
+  },
+  "visuals": [
+    "Unified Visibility Score v2 Gauge (with 90% Split-Conformal Interval)",
+    "5-Dimension SEO/SXO/AEO/GEO/AIO Sub-Score Bar Chart",
+    "AI Bot Access Matrix & /llms.txt Grade Card",
+    "30-60-90 Day Prioritized Action Roadmap Table"
+  ]
+}
+

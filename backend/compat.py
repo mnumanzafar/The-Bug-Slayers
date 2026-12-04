@@ -54,6 +54,7 @@ try:
         PlainTextResponse,
         StreamingResponse,
     )
+    from fastapi.middleware.cors import CORSMiddleware  # type: ignore[import-not-found]
     from fastapi.testclient import TestClient  # type: ignore[import-not-found]
 
     HAS_NATIVE_FASTAPI = True
